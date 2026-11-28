@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobShield AI - Job Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>🛡️ JobShield AI</h2>
+        <span>AI Job Protection System</span>
+    </nav>
+
+    <main class="container">
+        <div class="heading">
+            <h1>Verify Before You Apply</h1>
+            <p>Check job and internship postings for suspicious signs using AI.</p>
+        </div>
+
+        <div class="form-card">
+            <h2>Analyze Job Posting</h2>
+
+            <form action="/analyze" method="POST">
+
+                <label>Company Name *</label>
+                <input type="text" name="company"
+                       placeholder="Enter company name" required>
+
+                <label>Job Title *</label>
+                <input type="text" name="job_title"
+                       placeholder="Example: Python Developer" required>
+
+                <label>Company Website</label>
+                <input type="text" name="website"
+                       placeholder="https://company.com">
+
+                <label>Job Description *</label>
+                <textarea name="description" rows="7"
+                          placeholder="Paste complete job description here..."
+                          required></textarea>
+
+                <button type="submit">Analyze Job Posting →</button>
+
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>JobShield AI | Smart Job Safety Platform</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Analysis Result - JobShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>🛡️ JobShield AI</h2>
+        <span>Job Analysis Report</span>
+    </nav>
+
+    <main class="container">
+        <div class="form-card">
+
+            <h1>AI Job Analysis Result</h1>
+
+            <div style="margin-top:25px; padding:20px; border-radius:10px;
+                background:{{ '#fee2e2' if status == 'fake' else '#dcfce7' }};">
+
+                <h2 style="color:{{ '#dc2626' if status == 'fake' else '#15803d' }};">
+                    {{ result }}
+                </h2>
+
+                <p>AI prediction based on the submitted job details.</p>
+            </div>
+
+            <div style="margin-top:25px;">
+                <h3>Company Name</h3>
+                <p>{{ company }}</p>
+            </div>
+
+            <div style="margin-top:20px;">
+                <h3>Job Title</h3>
+                <p>{{ job_title }}</p>
+            </div>
+
+            <div style="margin-top:20px;">
+                <h3>Company Website</h3>
+                <p>{{ website if website else 'Not provided' }}</p>
+            </div>
+
+            <div style="margin-top:20px;">
+                <h3>Job Description</h3>
+                <p style="white-space:pre-wrap;">{{ description }}</p>
+            </div>
+
+            <p style="margin-top:25px; color:#64748b;">
+                Note: This is an AI-generated prediction, not a guarantee.
+                Always verify the company before sharing personal information
+                or paying money.
+            </p>
+
+            <a href="/" style="display:block; margin-top:25px; color:#2563eb;">
+                ← Analyze Another Job
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
+
